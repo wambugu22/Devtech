@@ -33,7 +33,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             "INSERT INTO attendance_employees (employee_code, full_name, email, phone, department, position, hourly_rate, qr_token, pin_hash)
              VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
             [$employee_code, $full_name, $email, $phone, $department, $position, $hourly_rate, $qr_token, $pin_hash],
-            "sssssdsss"
+            "ssssssdss"
         );
 
         $new_id = $conn->insert_id;
