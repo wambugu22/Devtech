@@ -1,8 +1,8 @@
 <?php
 session_start();
-require_once __DIR__ . '/../config/config.php';
-require_once __DIR__ . '/../includes/functions.php';
-require_once __DIR__ . '/../includes/auth.php';
+require_once __DIR__ . '/config.php';
+require_once __DIR__ . '/functions.php';
+require_once __DIR__ . '/auth.php';
 
 $error = '';
 $success = '';
@@ -33,7 +33,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             execute_query("UPDATE users SET last_login = NOW() WHERE user_id = ?", [$user['user_id']], "i");
             log_activity("User logged in", $user['user_id']);
 
-            header('Location: ' . SITE_URL . '/dashboard/');
+            header('Location: ' . SITE_URL . '/index.php');
             exit();
         } else {
             $error = 'Invalid username or password';

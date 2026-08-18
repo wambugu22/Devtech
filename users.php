@@ -2,9 +2,9 @@
 /**
  * DevTech Systems - User Management
  */
-require_once __DIR__ . '/../config/config.php';
-require_once __DIR__ . '/../includes/functions.php';
-require_once __DIR__ . '/../includes/auth.php';
+require_once __DIR__ . '/config.php';
+require_once __DIR__ . '/functions.php';
+require_once __DIR__ . '/auth.php';
 
 require_login();
 
@@ -12,12 +12,12 @@ require_login();
 if ($_SESSION['role'] !== 'admin') {
     $_SESSION['flash_message'] = "Access denied. Admin privileges required.";
     $_SESSION['flash_type'] = "danger";
-    header('Location: ' . SITE_URL . '/dashboard/');
+    header('Location: ' . SITE_URL . '/index.php');
     exit();
 }
 
 $page_title = 'User Management';
-require_once __DIR__ . '/../includes/header.php';
+require_once __DIR__ . '/header.php';
 
 // Get all users
 $users = fetch_all("SELECT * FROM users ORDER BY created_at DESC");
@@ -85,4 +85,4 @@ $users = fetch_all("SELECT * FROM users ORDER BY created_at DESC");
     </div>
 </div>
 
-<?php require_once __DIR__ . '/../includes/footer.php'; ?>
+<?php require_once __DIR__ . '/footer.php'; ?>

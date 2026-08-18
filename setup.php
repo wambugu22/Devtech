@@ -35,11 +35,14 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                 // Users
                 "CREATE TABLE IF NOT EXISTS `users` (
                     `user_id` int(11) NOT NULL AUTO_INCREMENT,
+                    `username` varchar(50) NOT NULL UNIQUE,
                     `full_name` varchar(100) NOT NULL,
                     `email` varchar(100) NOT NULL UNIQUE,
+                    `phone` varchar(20),
                     `password` varchar(255) NOT NULL,
                     `role` enum('admin','manager','staff') DEFAULT 'staff',
                     `status` enum('active','inactive') DEFAULT 'active',
+                    `last_login` timestamp NULL DEFAULT NULL,
                     `created_at` timestamp DEFAULT CURRENT_TIMESTAMP,
                     PRIMARY KEY (`user_id`)
                 )",
@@ -159,11 +162,15 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             if (empty($errors)) {
                 // 4. Create Admin User
                 $hashed_pass = password_hash($admin_pass, PASSWORD_DEFAULT);
-                $check_admin = $conn->query("SELECT * FROM users WHERE email = '$admin_email'");
+                $admin_username = explode('@', $admin_email)[0];
+                $check_stmt = $conn->prepare("SELECT user_id FROM users WHERE email = ?");
+                $check_stmt->bind_param("s", $admin_email);
+                $check_stmt->execute();
+                $check_admin = $check_stmt->get_result();
                 if ($check_admin->num_rows == 0) {
-                    $admin_sql = "INSERT INTO users (full_name, email, password, role) VALUES (?, ?, ?, 'admin')";
+                    $admin_sql = "INSERT INTO users (username, full_name, email, password, role) VALUES (?, ?, ?, ?, 'admin')";
                     $stmt = $conn->prepare($admin_sql);
-                    $stmt->bind_param("sss", $admin_name, $admin_email, $hashed_pass);
+                    $stmt->bind_param("ssss", $admin_username, $admin_name, $admin_email, $hashed_pass);
                     $stmt->execute();
                 }
 
@@ -298,10 +305,10 @@ function log_activity(\$arg1, \$arg2 = null, \$arg3 = null) {
 }
 ?>";
                 
-                // Write config file to ../config/config.php
-                file_put_contents(__DIR__ . '/../config/config.php', $config_content);
-                
-                $message = "Installation successful! <a href='../index.php'>Login here</a>";
+                // Write config file to config.php
+                file_put_contents(__DIR__ . '/config.php', $config_content);
+
+                $message = "Installation successful! <a href='login.php'>Login here</a>";
                 $messageType = "success";
             } else {
                 $message = "Database errors: " . implode(", ", $errors);

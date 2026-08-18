@@ -3,8 +3,8 @@
  * DevTech Systems - Purchase Receipt
  */
 
-require_once __DIR__ . '/../config/config.php';
-require_once __DIR__ . '/../includes/functions.php';
+require_once __DIR__ . '/config.php';
+require_once __DIR__ . '/functions.php';
 
 // Get purchase ID
 if (!isset($_GET['id']) || !is_numeric($_GET['id'])) {

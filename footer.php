@@ -3,19 +3,19 @@
 
     <!-- Mobile Bottom Navigation -->
     <nav class="mobile-nav">
-        <a href="<?php echo SITE_URL; ?>/dashboard/" class="mobile-nav-item <?php echo $current_page == 'index' ? 'active' : ''; ?>">
+        <a href="<?php echo SITE_URL; ?>/index.php" class="mobile-nav-item <?php echo $current_page == 'index' ? 'active' : ''; ?>">
             <i class="fas fa-home"></i>
             <span>Home</span>
         </a>
-        <a href="<?php echo SITE_URL; ?>/sales/new-sale.php" class="mobile-nav-item">
+        <a href="<?php echo SITE_URL; ?>/new-sale.php" class="mobile-nav-item">
             <i class="fas fa-shopping-cart"></i>
             <span>Sale</span>
         </a>
-        <a href="<?php echo SITE_URL; ?>/inventory/products.php" class="mobile-nav-item">
+        <a href="<?php echo SITE_URL; ?>/products.php" class="mobile-nav-item">
             <i class="fas fa-box"></i>
             <span>Products</span>
         </a>
-        <a href="<?php echo SITE_URL; ?>/reports/profit-loss.php" class="mobile-nav-item">
+        <a href="<?php echo SITE_URL; ?>/profit-loss.php" class="mobile-nav-item">
             <i class="fas fa-chart-line"></i>
             <span>Reports</span>
         </a>
@@ -36,6 +36,6 @@
 </body>
 </html><?php endif; ?>
 
-    <script src="<?php echo SITE_URL; ?>/assets/js/main.js"></script>
+    <script src="<?php echo SITE_URL; ?>/main.js"></script>
 </body>
 </html>

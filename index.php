@@ -3,7 +3,7 @@
  * DevTech Systems - Main Dashboard
  */
 
-require_once __DIR__ . '/../includes/header.php';
+require_once __DIR__ . '/header.php';
 require_login();
 
 $page_title = 'Dashboard';
@@ -24,7 +24,7 @@ $top_products = get_top_products(5, 'month');
 <div class="page-header">
     <h1 class="page-title">Dashboard</h1>
     <div class="page-actions">
-        <a href="<?php echo SITE_URL; ?>/sales/new-sale.php" class="btn btn-primary">
+        <a href="<?php echo SITE_URL; ?>/new-sale.php" class="btn btn-primary">
             <i class="fas fa-plus"></i> New Sale
         </a>
     </div>
@@ -119,7 +119,7 @@ $top_products = get_top_products(5, 'month');
     <div class="card">
         <div class="card-header">
             <h2 class="card-title">Low Stock Alert</h2>
-            <a href="<?php echo SITE_URL; ?>/inventory/products.php" class="btn btn-secondary btn-sm">View All</a>
+            <a href="<?php echo SITE_URL; ?>/products.php" class="btn btn-secondary btn-sm">View All</a>
         </div>
         
         <div class="table-responsive">
@@ -145,7 +145,7 @@ $top_products = get_top_products(5, 'month');
                         </td>
                         <td><?php echo $product['reorder_level']; ?></td>
                         <td>
-                            <a href="<?php echo SITE_URL; ?>/purchases/new-purchase.php?product=<?php echo $product['product_id']; ?>" 
+                            <a href="<?php echo SITE_URL; ?>/new-purchase.php?product=<?php echo $product['product_id']; ?>" 
                                class="btn btn-primary btn-sm">
                                 <i class="fas fa-shopping-cart"></i> Reorder
                             </a>
@@ -162,7 +162,7 @@ $top_products = get_top_products(5, 'month');
     <div class="card">
         <div class="card-header">
             <h2 class="card-title">Recent Sales</h2>
-            <a href="<?php echo SITE_URL; ?>/sales/sales-history.php" class="btn btn-secondary btn-sm">View All</a>
+            <a href="<?php echo SITE_URL; ?>/sales-history.php" class="btn btn-secondary btn-sm">View All</a>
         </div>
         
         <div class="table-responsive">
@@ -256,27 +256,27 @@ $top_products = get_top_products(5, 'month');
         </div>
         
         <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px;">
-            <a href="<?php echo SITE_URL; ?>/sales/new-sale.php" class="btn btn-primary" style="justify-content: center;">
+            <a href="<?php echo SITE_URL; ?>/new-sale.php" class="btn btn-primary" style="justify-content: center;">
                 <i class="fas fa-cash-register"></i> New Sale
             </a>
             
-            <a href="<?php echo SITE_URL; ?>/purchases/new-purchase.php" class="btn btn-success" style="justify-content: center;">
+            <a href="<?php echo SITE_URL; ?>/new-purchase.php" class="btn btn-success" style="justify-content: center;">
                 <i class="fas fa-shopping-cart"></i> New Purchase
             </a>
             
-            <a href="<?php echo SITE_URL; ?>/inventory/add-product.php" class="btn btn-secondary" style="justify-content: center;">
+            <a href="<?php echo SITE_URL; ?>/add-product.php" class="btn btn-secondary" style="justify-content: center;">
                 <i class="fas fa-plus"></i> Add Product
             </a>
             
-            <a href="<?php echo SITE_URL; ?>/expenses/add-expense.php" class="btn btn-warning" style="justify-content: center; color: white;">
+            <a href="<?php echo SITE_URL; ?>/add-expense.php" class="btn btn-warning" style="justify-content: center; color: white;">
                 <i class="fas fa-wallet"></i> Add Expense
             </a>
             
-            <a href="<?php echo SITE_URL; ?>/reports/profit-loss.php" class="btn btn-secondary" style="justify-content: center;">
+            <a href="<?php echo SITE_URL; ?>/profit-loss.php" class="btn btn-secondary" style="justify-content: center;">
                 <i class="fas fa-chart-line"></i> P&L Report
             </a>
             
-            <a href="<?php echo SITE_URL; ?>/reports/stock-report.php" class="btn btn-secondary" style="justify-content: center;">
+            <a href="<?php echo SITE_URL; ?>/stock-report.php" class="btn btn-secondary" style="justify-content: center;">
                 <i class="fas fa-warehouse"></i> Stock Report
             </a>
         </div>
@@ -293,4 +293,4 @@ $top_products = get_top_products(5, 'month');
     </div>
 </div>
 
-<?php require_once __DIR__ . '/../includes/footer.php'; ?>
+<?php require_once __DIR__ . '/footer.php'; ?>

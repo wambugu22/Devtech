@@ -5,7 +5,7 @@ if (session_status() === PHP_SESSION_NONE) {
 }
 
 // Require config and auth if not already loaded (prevent double loading)
-require_once __DIR__ . '/../config/config.php';
+require_once __DIR__ . '/config.php';
 require_once __DIR__ . '/auth.php';
 require_once __DIR__ . '/functions.php';
 
@@ -25,7 +25,7 @@ $user_role = $_SESSION['role'] ?? 'User';
     
     <!-- CSS -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="<?php echo SITE_URL; ?>/assets/css/style.css">
+    <link rel="stylesheet" href="<?php echo SITE_URL; ?>/style.css">
 </head>
 <body>
 
@@ -36,7 +36,7 @@ $user_role = $_SESSION['role'] ?? 'User';
                 <button class="menu-toggle" id="menuToggle">
                     <i class="fas fa-bars"></i>
                 </button>
-                <a href="<?php echo SITE_URL; ?>/dashboard/">
+                <a href="<?php echo SITE_URL; ?>/index.php">
                     <i class="fas fa-cubes"></i>
                     <span>DevTech Systems</span>
                 </a>
@@ -65,14 +65,14 @@ $user_role = $_SESSION['role'] ?? 'User';
                                 <?php echo htmlspecialchars($user_name); ?>
                                 <small><?php echo htmlspecialchars($user_role); ?></small>
                             </div>
-                            <a href="<?php echo SITE_URL; ?>/dashboard/profile.php" class="dropdown-item">
+                            <a href="<?php echo SITE_URL; ?>/profile.php" class="dropdown-item">
                                 <i class="fas fa-user"></i> Profile
                             </a>
-                            <a href="<?php echo SITE_URL; ?>/dashboard/settings.php" class="dropdown-item">
+                            <a href="<?php echo SITE_URL; ?>/settings.php" class="dropdown-item">
                                 <i class="fas fa-cog"></i> Settings
                             </a>
                             <div class="dropdown-divider"></div>
-                            <a href="<?php echo SITE_URL; ?>/auth/logout.php" class="dropdown-item" style="color:var(--danger);">
+                            <a href="<?php echo SITE_URL; ?>/logout.php" class="dropdown-item" style="color:var(--danger);">
                                 <i class="fas fa-sign-out-alt"></i> Logout
                             </a>
                         </div>
@@ -87,65 +87,88 @@ $user_role = $_SESSION['role'] ?? 'User';
         <div class="sidebar-menu">
             <div class="menu-section">Main</div>
             
-            <a href="<?php echo SITE_URL; ?>/dashboard/" class="menu-item <?php echo $current_page == 'index' ? 'active' : ''; ?>">
+            <a href="<?php echo SITE_URL; ?>/index.php" class="menu-item <?php echo $current_page == 'index' ? 'active' : ''; ?>">
                 <i class="fas fa-th-large"></i>
                 <span>Dashboard</span>
             </a>
             
             <div class="menu-section">Inventory</div>
             
-            <a href="<?php echo SITE_URL; ?>/inventory/products.php" class="menu-item <?php echo $current_page == 'products' ? 'active' : ''; ?>">
+            <a href="<?php echo SITE_URL; ?>/products.php" class="menu-item <?php echo $current_page == 'products' ? 'active' : ''; ?>">
                 <i class="fas fa-box"></i>
                 <span>Products</span>
             </a>
-            <a href="<?php echo SITE_URL; ?>/inventory/add-product.php" class="menu-item <?php echo $current_page == 'add-product' ? 'active' : ''; ?>">
+            <a href="<?php echo SITE_URL; ?>/add-product.php" class="menu-item <?php echo $current_page == 'add-product' ? 'active' : ''; ?>">
                 <i class="fas fa-plus-circle"></i>
                 <span>Add Product</span>
             </a>
 
             <div class="menu-section">Sales</div>
 
-            <a href="<?php echo SITE_URL; ?>/sales/new-sale.php" class="menu-item <?php echo $current_page == 'new-sale' ? 'active' : ''; ?>">
+            <a href="<?php echo SITE_URL; ?>/new-sale.php" class="menu-item <?php echo $current_page == 'new-sale' ? 'active' : ''; ?>">
                 <i class="fas fa-shopping-cart"></i>
                 <span>New Sale</span>
             </a>
-            <a href="<?php echo SITE_URL; ?>/sales/sales-history.php" class="menu-item <?php echo $current_page == 'sales-history' ? 'active' : ''; ?>">
+            <a href="<?php echo SITE_URL; ?>/sales-history.php" class="menu-item <?php echo $current_page == 'sales-history' ? 'active' : ''; ?>">
                 <i class="fas fa-receipt"></i>
                 <span>Sales History</span>
             </a>
 
             <div class="menu-section">Purchases</div>
 
-            <a href="<?php echo SITE_URL; ?>/purchases/new-purchase.php" class="menu-item <?php echo $current_page == 'new-purchase' ? 'active' : ''; ?>">
+            <a href="<?php echo SITE_URL; ?>/new-purchase.php" class="menu-item <?php echo $current_page == 'new-purchase' ? 'active' : ''; ?>">
                 <i class="fas fa-shopping-bag"></i>
                 <span>New Purchase</span>
             </a>
-            <a href="<?php echo SITE_URL; ?>/purchases/purchase-history.php" class="menu-item <?php echo $current_page == 'purchase-history' ? 'active' : ''; ?>">
+            <a href="<?php echo SITE_URL; ?>/purchase-history.php" class="menu-item <?php echo $current_page == 'purchase-history' ? 'active' : ''; ?>">
                 <i class="fas fa-file-invoice-dollar"></i>
                 <span>Purchase History</span>
             </a>
 
              <div class="menu-section">Finance</div>
 
-            <a href="<?php echo SITE_URL; ?>/expenses/expenses.php" class="menu-item <?php echo $current_page == 'expenses' ? 'active' : ''; ?>">
+            <a href="<?php echo SITE_URL; ?>/expenses.php" class="menu-item <?php echo $current_page == 'expenses' ? 'active' : ''; ?>">
                 <i class="fas fa-money-bill-wave"></i>
                 <span>Expenses</span>
             </a>
-             <a href="<?php echo SITE_URL; ?>/suppliers/suppliers.php" class="menu-item <?php echo $current_page == 'suppliers' ? 'active' : ''; ?>">
+             <a href="<?php echo SITE_URL; ?>/suppliers.php" class="menu-item <?php echo $current_page == 'suppliers' ? 'active' : ''; ?>">
                 <i class="fas fa-truck"></i>
                 <span>Suppliers</span>
+            </a>
+
+            <div class="menu-section">Staff Attendance</div>
+
+            <a href="<?php echo SITE_URL; ?>/attendance.php" class="menu-item <?php echo $current_page == 'attendance' ? 'active' : ''; ?>">
+                <i class="fas fa-qrcode"></i>
+                <span>Attendance</span>
+            </a>
+            <a href="<?php echo SITE_URL; ?>/attendance-employees.php" class="menu-item <?php echo $current_page == 'attendance-employees' ? 'active' : ''; ?>">
+                <i class="fas fa-id-badge"></i>
+                <span>Employees</span>
+            </a>
+            <a href="<?php echo SITE_URL; ?>/attendance-kiosk.php" class="menu-item <?php echo $current_page == 'attendance-kiosk' ? 'active' : ''; ?>">
+                <i class="fas fa-camera"></i>
+                <span>Scan Kiosk</span>
+            </a>
+            <a href="<?php echo SITE_URL; ?>/attendance-report.php" class="menu-item <?php echo $current_page == 'attendance-report' ? 'active' : ''; ?>">
+                <i class="fas fa-chart-bar"></i>
+                <span>Attendance Report</span>
+            </a>
+            <a href="<?php echo SITE_URL; ?>/payroll.php" class="menu-item <?php echo $current_page == 'payroll' ? 'active' : ''; ?>">
+                <i class="fas fa-file-invoice-dollar"></i>
+                <span>Payroll</span>
             </a>
 
             <div class="menu-section">System</div>
             
             <?php if ($user_role === 'admin'): ?>
-            <a href="<?php echo SITE_URL; ?>/users/users.php" class="menu-item <?php echo $current_page == 'users' ? 'active' : ''; ?>">
+            <a href="<?php echo SITE_URL; ?>/users.php" class="menu-item <?php echo $current_page == 'users' ? 'active' : ''; ?>">
                 <i class="fas fa-users"></i>
                 <span>Users</span>
             </a>
             <?php endif; ?>
             
-            <a href="<?php echo SITE_URL; ?>/auth/logout.php" class="menu-item">
+            <a href="<?php echo SITE_URL; ?>/logout.php" class="menu-item">
                 <i class="fas fa-sign-out-alt"></i>
                 <span>Logout</span>
             </a>

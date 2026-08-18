@@ -1,5 +1,5 @@
 <?php
-require_once __DIR__ . '/../includes/header.php';
+require_once __DIR__ . '/header.php';
 
 // Fetch expenses
 $expenses = fetch_all("SELECT * FROM expenses ORDER BY expense_date DESC");
@@ -80,4 +80,4 @@ foreach ($expenses as $expense) {
     </div>
 </div>
 
-<?php require_once __DIR__ . '/../includes/footer.php'; ?>
+<?php require_once __DIR__ . '/footer.php'; ?>

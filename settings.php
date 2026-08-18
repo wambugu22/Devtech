@@ -3,7 +3,7 @@
  * DevTech Systems - Settings
  */
 
-require_once __DIR__ . '/../includes/header.php';
+require_once __DIR__ . '/header.php';
 require_login();
 
 $page_title = 'Settings';
@@ -42,7 +42,7 @@ $stats = fetch_one($stats_sql);
                 <a href="#system" class="btn btn-secondary" style="justify-content: flex-start;">
                     <i class="fas fa-server"></i> System Info
                 </a>
-                <a href="<?php echo SITE_URL; ?>/dashboard/profile.php" class="btn btn-secondary" style="justify-content: flex-start;">
+                <a href="<?php echo SITE_URL; ?>/profile.php" class="btn btn-secondary" style="justify-content: flex-start;">
                     <i class="fas fa-user-edit"></i> Edit Profile
                 </a>
             </div>
@@ -133,7 +133,7 @@ $stats = fetch_one($stats_sql);
                 </div>
                 
                 <div style="margin-top: 20px;">
-                    <a href="<?php echo SITE_URL; ?>/dashboard/profile.php" class="btn btn-primary">
+                    <a href="<?php echo SITE_URL; ?>/profile.php" class="btn btn-primary">
                         <i class="fas fa-edit"></i> Edit Profile
                     </a>
                 </div>
@@ -233,4 +233,4 @@ $stats = fetch_one($stats_sql);
     </div>
 </div>
 
-<?php require_once __DIR__ . '/../includes/footer.php'; ?>
+<?php require_once __DIR__ . '/footer.php'; ?>

@@ -3,7 +3,7 @@
  * DevTech Systems - Sales History
  */
 
-require_once __DIR__ . '/../includes/header.php';
+require_once __DIR__ . '/header.php';
 require_login();
 
 $page_title = 'Sales History';
@@ -211,4 +211,4 @@ foreach ($sales as $sale) {
 </div>
 <?php endif; ?>
 
-<?php require_once __DIR__ . '/../includes/footer.php'; ?>
+<?php require_once __DIR__ . '/footer.php'; ?>

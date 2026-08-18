@@ -1,5 +1,5 @@
 <?php
-require_once __DIR__ . '/../includes/header.php';
+require_once __DIR__ . '/header.php';
 
 $suppliers = fetch_all("SELECT * FROM suppliers ORDER BY supplier_name ASC");
 ?>
@@ -58,4 +58,4 @@ $suppliers = fetch_all("SELECT * FROM suppliers ORDER BY supplier_name ASC");
     </div>
 </div>
 
-<?php require_once __DIR__ . '/../includes/footer.php'; ?>
+<?php require_once __DIR__ . '/footer.php'; ?>
