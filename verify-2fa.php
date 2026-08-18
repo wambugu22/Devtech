@@ -3,7 +3,7 @@
  * DevTech Systems - 2FA Verification
  */
 
-require_once __DIR__ . '/../config/config.php';
+require_once __DIR__ . '/config.php';
 
 // Check if temp user ID is set
 if (!isset($_SESSION['temp_user_id'])) {
@@ -39,7 +39,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             // Log activity
             log_activity('User logged in with 2FA');
             
-            header('Location: ' . SITE_URL . '/dashboard/');
+            header('Location: ' . SITE_URL . '/index.php');
             exit();
         }
     } else {
@@ -55,7 +55,7 @@ $page_title = '2FA Verification';
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?php echo $page_title; ?> - DevTech Systems</title>
-    <link rel="stylesheet" href="<?php echo SITE_URL; ?>/assets/css/style.css">
+    <link rel="stylesheet" href="<?php echo SITE_URL; ?>/style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         .auth-container {

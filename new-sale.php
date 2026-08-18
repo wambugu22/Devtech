@@ -3,10 +3,10 @@
  * DevTech Systems - New Sale
  */
 
-require_once __DIR__ . '/../config/config.php';
+require_once __DIR__ . '/config.php';
 // Include functions explicitly to be safe, though header usually does it.
-require_once __DIR__ . '/../includes/functions.php';
-require_once __DIR__ . '/../includes/auth.php';
+require_once __DIR__ . '/functions.php';
+require_once __DIR__ . '/auth.php';
 
 // Check login before anything
 require_login();
@@ -84,7 +84,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 
 // NOW include header which sends output
-require_once __DIR__ . '/../includes/header.php';
+require_once __DIR__ . '/header.php';
 
 $page_title = 'New Sale';
 
@@ -273,4 +273,4 @@ function calculateTotal() {
 }
 </script>
 
-<?php require_once __DIR__ . '/../includes/footer.php'; ?>
+<?php require_once __DIR__ . '/footer.php'; ?>

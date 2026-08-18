@@ -3,9 +3,9 @@
  * DevTech Systems - Add Supplier
  */
 
-require_once __DIR__ . '/../config/config.php';
-require_once __DIR__ . '/../includes/auth.php';
-require_once __DIR__ . '/../includes/functions.php';
+require_once __DIR__ . '/config.php';
+require_once __DIR__ . '/auth.php';
+require_once __DIR__ . '/functions.php';
 
 require_login();
 
@@ -41,7 +41,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 
 // Include header for output
-require_once __DIR__ . '/../includes/header.php';
+require_once __DIR__ . '/header.php';
 $page_title = 'Add Supplier';
 ?>
 
@@ -107,4 +107,4 @@ $page_title = 'Add Supplier';
     </form>
 </div>
 
-<?php require_once __DIR__ . '/../includes/footer.php'; ?>
+<?php require_once __DIR__ . '/footer.php'; ?>

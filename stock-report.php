@@ -3,7 +3,7 @@
  * DevTech Systems - Stock Report
  */
 
-require_once __DIR__ . '/../includes/header.php';
+require_once __DIR__ . '/header.php';
 require_login();
 
 $page_title = 'Stock Report';
@@ -172,4 +172,4 @@ $potential_profit = $total_selling_value - $total_value;
     </div>
 </div>
 
-<?php require_once __DIR__ . '/../includes/footer.php'; ?>
+<?php require_once __DIR__ . '/footer.php'; ?>

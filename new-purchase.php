@@ -3,9 +3,9 @@
  * DevTech Systems - New Purchase
  */
 
-require_once __DIR__ . '/../config/config.php';
-require_once __DIR__ . '/../includes/functions.php';
-require_once __DIR__ . '/../includes/auth.php';
+require_once __DIR__ . '/config.php';
+require_once __DIR__ . '/functions.php';
+require_once __DIR__ . '/auth.php';
 
 require_login();
 
@@ -76,7 +76,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 
 // Include header for output
-require_once __DIR__ . '/../includes/header.php';
+require_once __DIR__ . '/header.php';
 
 // Get all products and suppliers
 $products_sql = "SELECT * FROM products WHERE status = 'active' ORDER BY product_name ASC";
@@ -126,7 +126,7 @@ $preselected_product = isset($_GET['product']) ? intval($_GET['product']) : 0;
                         <?php endforeach; ?>
                     </select>
                     <small style="color: var(--text-light);">
-                        <a href="<?php echo SITE_URL; ?>/suppliers/add-supplier.php" target="_blank">Add new supplier</a>
+                        <a href="<?php echo SITE_URL; ?>/add-supplier.php" target="_blank">Add new supplier</a>
                     </small>
                 </div>
                 
@@ -294,4 +294,4 @@ window.onload = function() {
 };
 </script>
 
-<?php require_once __DIR__ . '/../includes/footer.php'; ?>
+<?php require_once __DIR__ . '/footer.php'; ?>

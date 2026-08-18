@@ -1,5 +1,5 @@
 <?php
-require_once __DIR__ . '/../includes/header.php';
+require_once __DIR__ . '/header.php';
 
 // Fetch products
 $products = fetch_all("SELECT * FROM products ORDER BY product_name ASC");
@@ -102,4 +102,4 @@ document.getElementById('tableSearch').addEventListener('keyup', function() {
 });
 </script>
 
-<?php require_once __DIR__ . '/../includes/footer.php'; ?>
+<?php require_once __DIR__ . '/footer.php'; ?>

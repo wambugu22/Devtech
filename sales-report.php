@@ -3,7 +3,7 @@
  * DevTech Systems - Sales Report
  */
 
-require_once __DIR__ . '/../includes/header.php';
+require_once __DIR__ . '/header.php';
 require_login();
 
 $page_title = 'Sales Report';
@@ -213,4 +213,4 @@ foreach ($daily_sales as $day) {
     </div>
 </div>
 
-<?php require_once __DIR__ . '/../includes/footer.php'; ?>
+<?php require_once __DIR__ . '/footer.php'; ?>

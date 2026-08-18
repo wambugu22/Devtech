@@ -3,7 +3,7 @@
  * DevTech Systems - User Profile
  */
 
-require_once __DIR__ . '/../includes/header.php';
+require_once __DIR__ . '/header.php';
 require_login();
 
 $page_title = 'Profile';
@@ -96,7 +96,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['delete_account'])) {
         if (execute_query($sql, [$_SESSION['user_id']], "i")) {
             log_activity('Account deleted');
             session_destroy();
-            header('Location: ' . SITE_URL . '/auth/login.php');
+            header('Location: ' . SITE_URL . '/login.php');
             exit();
         }
     } else {
@@ -284,4 +284,4 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['delete_account'])) {
     </div>
 </div>
 
-<?php require_once __DIR__ . '/../includes/footer.php'; ?>
+<?php require_once __DIR__ . '/footer.php'; ?>
